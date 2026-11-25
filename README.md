@@ -26,7 +26,8 @@ From WSL with Go 1.27.1 or newer, run:
 ~/.dotfiles/packages/gorex/install-windows.sh
 ```
 
-This builds a native Windows app from pinned GoRex source and adds **GoRex**
+This builds a native Windows app from a pinned revision of
+[the GoRex fork](https://github.com/pau-aran/gorex) and adds **GoRex**
 to the Start menu. New panes start in the default WSL distribution's home
 directory and use the Ubuntu profile's Catppuccin Mocha palette, with tabs
 in a left sidebar that `Ctrl+Shift+B` toggles. Your WSL shell loads its usual prompt and startup files. GoRex keeps its own shortcuts, layout, and sessions; it
