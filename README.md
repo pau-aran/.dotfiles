@@ -34,6 +34,24 @@ in a left sidebar that `Ctrl+Shift+B` toggles. Your WSL shell loads its usual pr
 doesn't import Herdr workspaces or plugins. Before reinstalling, quit GoRex
 and end its sessions so Windows can replace the executable.
 
+## Kero on Windows
+
+[Kero](https://github.com/egoist/kero) runs beside GoRex and Herdr while
+you try it. Install **Kero Setup** from its
+[releases page](https://github.com/egoist/kero/releases), then from WSL run:
+
+```sh
+~/.dotfiles/packages/kero/install.sh
+```
+
+This installs Kero's server in WSL as a systemd user service, copies
+`packages/kero/config` to `%USERPROFILE%\.config\kero\config`, and runs
+`kero skill setup --agent pi`. The config adds the default WSL distribution
+as a host, uses Catppuccin Mocha, and ports the Herdr chords that don't
+clash with Kero's (`Alt+H/J/K/L`, `Ctrl+Shift+D`, `Ctrl+Shift+Z`).
+Settings changed in the app stay on Windows; run the script again to
+replace them with the tracked config.
+
 ## Not tracked
 
 Each machine keeps its own:

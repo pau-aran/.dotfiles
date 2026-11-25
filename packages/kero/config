@@ -1,0 +1,16 @@
+# Kero on Windows: packages/kero/install.sh copies this to
+# %USERPROFILE%\.config\kero\config. See https://github.com/egoist/kero/blob/main/docs/configuration.md
+
+theme = Catppuccin Mocha
+
+# Sessions in the default WSL distribution; remote-control lets kero focus
+# and kero do from WSL panes drive this window.
+host = wsl=wsl:// remote-control
+
+# Herdr's chords that don't clash with Kero's defaults.
+keybind = alt+h=pane.left
+keybind = alt+j=pane.down
+keybind = alt+k=pane.up
+keybind = alt+l=pane.right
+keybind = ctrl+shift+d=pane.split.right
+keybind = ctrl+shift+z=pane.zoom
