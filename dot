@@ -11,8 +11,9 @@ usage() {
 }
 
 # Each tracked file maps to the same relative path under $HOME.
+# git skips ignored files (node_modules, machine-local settings).
 tracked_files() {
-  (cd "$SOURCE" && find . -type f -o -type l | sed 's|^\./||' | sort)
+  (cd "$SOURCE" && git ls-files --cached --others --exclude-standard | sort)
 }
 
 link() {
