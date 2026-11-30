@@ -2,3 +2,4 @@ git:github.com/dmmulroy/pi-claude-cli
 npm:@plannotator/pi-extension
 npm:pi-web-access
 npm:@geminixiang/pi-mermaid
+npm:pi-antigravity-acp-provider
