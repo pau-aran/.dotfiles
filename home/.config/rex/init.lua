@@ -79,3 +79,8 @@ rex.bind("ctrl+shift+down", "session.next")
 for _, direction in ipairs({ "left", "right", "up", "down" }) do
 	rex.bind("alt+" .. direction, "pane.focus", { direction = direction })
 end
+
+-- alt+shift+arrows: resize the focused pane.
+for _, direction in ipairs({ "left", "right", "up", "down" }) do
+	rex.bind("alt+shift+" .. direction, "pane.resize", { direction = direction })
+end
