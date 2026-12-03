@@ -12,12 +12,12 @@
 -- This action copies palettes/catppuccin_mocha.ini into the app's palettes
 -- folder and writes the rest through the app's client.setting.* actions.
 -- Values follow dmmulroy's macos-defaults.conf (github.com/dmmulroy/.dotfiles):
--- GeistMono in place of MonoLisa, Mocha in place of Macchiato, and Rex's
+-- JetBrains Mono (closest free match) in place of MonoLisa, Mocha in place of Macchiato, and Rex's
 -- default spacing. Run it once per machine (needs Client: Remote Control on):
 --   rex do apply_app_settings
 local app_settings = {
 	-- Typography and cursor.
-	{ "client.setting.font_family", "GeistMono NFM" },
+	{ "client.setting.font_family", "JetBrains Mono" },
 	{ "client.setting.font_size", 13 },
 	{ "client.setting.line_height", 1 },
 	{ "client.setting.cursor_style", "block" },
