@@ -3,6 +3,7 @@ import { mkdtemp, mkdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import type { ExecOptions, ExecResult } from "@earendil-works/pi-coding-agent";
 import type { WorktreeCommandRunner } from "./worktree-command-runner.ts";
@@ -28,7 +29,7 @@ class NodeWorktreeCommandRunner implements WorktreeCommandRunner {
       });
       child.on("error", reject);
       child.on("close", (code, signal) => {
-        resolveResult({ stdout, stderr, code: code ?? -1, killed: signal !== null });
+        resolveResult({ stdout, stderr, code: code ?? -1, killed: signal !== null, truncated: false });
       });
     });
   }
@@ -41,13 +42,8 @@ test("GitWorktreeService lists, creates, and safely removes canonical worktrees"
   });
 
   const service = new GitWorktreeService(new NodeWorktreeCommandRunner(), {
-    createWorktreeScriptPath: join(
-      process.env.HOME ?? "",
-      ".agents",
-      "skills",
-      "worktrees",
-      "scripts",
-      "new-worktree.sh",
+    createWorktreeScriptPath: fileURLToPath(
+      new URL("../../../../../.agents/skills/worktrees/scripts/new-worktree.sh", import.meta.url),
     ),
   });
 
