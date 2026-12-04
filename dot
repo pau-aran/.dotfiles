@@ -7,7 +7,7 @@ SOURCE="$DOTFILES/home"
 BACKUP="$DOTFILES/backups/$(date +%Y%m%d-%H%M%S)"
 
 usage() {
-  echo "usage: dot link | dot doctor"
+  echo "usage: dot link | dot doctor | dot check"
 }
 
 # Each tracked file maps to the same relative path under $HOME.
@@ -48,8 +48,15 @@ doctor() {
   return "$bad"
 }
 
+# Everything CI runs: the pi workspace checks, then the repo checks in checks/.
+check() {
+  (cd "$DOTFILES/home/.pi" && npm run --silent check)
+  node --test "$DOTFILES"/checks/*.test.mjs
+}
+
 case "${1:-}" in
   link) link ;;
   doctor) doctor ;;
+  check) check ;;
   *) usage; exit 1 ;;
 esac
