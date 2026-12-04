@@ -3,8 +3,13 @@
 --
 -- Key bindings are Rex's Windows defaults plus the few at the end of this file.
 --
--- Rex does not watch this file. After editing:
+-- The Windows app's own server reads %APPDATA%\rex\init.lua, one line naming
+-- this file (Windows cannot follow the ~/.config/rex symlink):
+--   dofile([[\\wsl.localhost\Ubuntu\home\paran\.dotfiles\home\.config\rex\init.lua]])
+--
+-- Rex does not watch this file. After editing, reload both servers:
 --   rex config check && rex config reload && rex keymap
+--   then the same with %LOCALAPPDATA%\Superlogical\Rex\rex.com
 
 -- -----------------------------------------------------------------------------
 -- App settings
@@ -17,6 +22,9 @@
 -- Fira Code in place of MonoLisa, Mocha in place of Macchiato, and Rex's
 -- default spacing. Run it once per machine (needs Client: Remote Control on):
 --   rex do apply_app_settings
+-- Valid values: `rex actions --json`, the client.setting.* schemas. The app
+-- lists fonts and palettes only at launch: after adding one, quit Rex from its
+-- tray icon (closing the window only minimizes it), restart, run it again.
 local app_settings = {
 	-- Typography and cursor.
 	{ "client.setting.font_family", "Fira Code" },
