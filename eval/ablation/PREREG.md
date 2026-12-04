@@ -1,6 +1,6 @@
 # Agent-text ablation: pre-registration
 
-Registered before any replicate ran. Base: commit `8266d68` (checks in place, prose pruned).
+Registered before any replicate ran. Base: commit `68de4a8` (checks in place, prose pruned), without `eval/`.
 
 ## Text under test
 
@@ -35,6 +35,12 @@ no history, branch name or deleted file is reachable. Fresh `CLAUDE_CONFIG_DIR`,
 - 12 points from hidden automated probes (one point each, listed in `probes/`), run on the agent's final tree.
 - 8 points from a separate judge model on the blinded diff plus probe output: scope (0-2), code quality (0-2),
   fit with repo conventions (0-2), tests (0-2). The judge sees no condition, path, SHA, branch, commit message or transcript.
+
+Agents run `claude-sonnet-5-5`; the judge runs `claude-opus-5-5` with `judge.md` and no tools.
+
+Amendments before any run: base moved from `8266d68` to `68de4a8`, whose `checks/dot.test.mjs` no longer reads
+a file conditions B and C delete. Probe Q10 dropped "through a symlink", which the task never asks for and the
+reference fails.
 
 ## Prune rule
 
