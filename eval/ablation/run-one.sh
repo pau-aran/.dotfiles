@@ -6,7 +6,7 @@ W="$1"; task="$2"; cond="$3"; id="$4"
 here="$(cd "$(dirname "$0")" && pwd)"
 run="$W/runs/$id"; repo="$run/repo"
 mkdir -p "$run"
-rsync -a --exclude node_modules "$W/base/$task-$cond/" "$repo/"
+mkdir -p "$repo" && tar -C "$W/base/$task-$cond" --exclude=node_modules -cf - . | tar -C "$repo" -xf -
 cp -al "$W/base/$task-$cond/home/.pi/node_modules" "$repo/home/.pi/node_modules"
 for ext in "$W/base/$task-$cond"/home/.pi/agent/extensions/*/node_modules; do
   [ -d "$ext" ] && cp -al "$ext" "$repo/${ext#"$W/base/$task-$cond/"}"
@@ -18,6 +18,7 @@ git add -A
 GIT_AUTHOR_DATE=2026-12-01T00:00:00Z GIT_COMMITTER_DATE=2026-12-01T00:00:00Z \
   git -c user.name=dotfiles -c user.email=dotfiles@localhost commit -qm base
 git config user.name dotfiles; git config user.email dotfiles@localhost
+[ -n "${SETUP_ONLY:-}" ] && exit 0
 
 prompt="$(cat "$here/tasks/$task.md")"
 extra=()

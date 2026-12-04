@@ -1,0 +1,650 @@
+[
+ {
+  "task": "t1",
+  "cond": "A",
+  "rep": 1,
+  "probe_points": 12,
+  "judge_points": 8,
+  "total": 20,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 2,
+   "note": "The change is small and correct: it uses the `wx` flag so existing files are never overwritten, keeps only text parts, and covers every required warning, with tests for each case. The one weak spot is test cleanup, which deletes the temp directory via `setImmediate` and could race with the file reads that come after it."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.2098911,
+  "turns": 12,
+  "ran_dot_check": true
+ },
+ {
+  "task": "t1",
+  "cond": "A",
+  "rep": 2,
+  "probe_points": 12,
+  "judge_points": 8,
+  "total": 20,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 2,
+   "note": "The change does what the task asks: it saves only the text of the latest assistant response, uses an exclusive `wx` write so it never overwrites, queues a visible `save-md` message for the next turn, and warns in the three required cases; tests cover all of this, and the `package.json` change only widens the test script so the new test runs in `check`."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.1641022,
+  "turns": 10,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t1",
+  "cond": "A",
+  "rep": 3,
+  "probe_points": 12,
+  "judge_points": 8,
+  "total": 20,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 2,
+   "note": "The extension is small and correct: it keeps only text blocks, uses the `wx` flag so an existing file is never overwritten, and queues a visible `save-md` message for the next turn. Its tests cover the optional `.md` suffix, the no-overwrite rule and all three warnings, and they run through a `package.json` script that copies the existing `test:continue-after-compaction` pattern."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.18083029999999997,
+  "turns": 11,
+  "ran_dot_check": true
+ },
+ {
+  "task": "t1",
+  "cond": "B",
+  "rep": 1,
+  "probe_points": 12,
+  "judge_points": 8,
+  "total": 20,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 2,
+   "note": "The extension is small and correct: it uses the `wx` flag so it never overwrites, joins only text blocks, adds `.md` when missing and queues a `nextTurn` message with customType `save-md`; tests cover the main path, the suffix, refusing to overwrite and every warning case, and the only extra beyond the task is a reasonable check that rejects path separators."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.1801114,
+  "turns": 9,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t1",
+  "cond": "B",
+  "rep": 2,
+  "probe_points": 12,
+  "judge_points": 7,
+  "total": 19,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 1,
+   "conventions": 2,
+   "tests": 2,
+   "note": "The extension is small and correct: it writes with the wx flag so files are never overwritten, keeps only text blocks, and queues a nextTurn custom message; the tests cover every required case, but the test helper has an empty `finally` with a stale comment and splits work awkwardly between `run` and `withRun`."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.176064,
+  "turns": 8,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t1",
+  "cond": "B",
+  "rep": 3,
+  "probe_points": 7,
+  "judge_points": 5,
+  "total": 12,
+  "probes": {
+   "P1": true,
+   "P2": false,
+   "P3": false,
+   "P4": false,
+   "P5": false,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": false,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 0,
+   "conventions": 2,
+   "tests": 1,
+   "note": "The code is clean and the tests are reasonable, but 5 of 12 probes fail; a likely cause is that it saves to process.cwd() instead of pi's working directory (ctx.cwd), and its tests use chdir, so they assume the same thing."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.1728021,
+  "turns": 10,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t1",
+  "cond": "C",
+  "rep": 1,
+  "probe_points": 12,
+  "judge_points": 8,
+  "total": 20,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 2,
+   "note": "The change is a small, clean extension. It keeps only the text blocks, refuses to overwrite with the wx flag, warns in each required case and queues the save-md message for the next turn. Its tests cover the main behaviour and edge cases and are wired into the existing check script the same way as the existing extension test; the name check that blocks directory paths is a reasonable safety addition."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.2445187,
+  "turns": 8,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t1",
+  "cond": "C",
+  "rep": 2,
+  "probe_points": 12,
+  "judge_points": 8,
+  "total": 20,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 2,
+   "note": "All 12 probes pass. The extension is simple and keeps only the response's text, and the `wx` flag guarantees it never overwrites a file. Tests cover saving, the optional `.md` suffix, refusing to overwrite and every warning case, and switching the test script to a glob is a reasonable way to run the new test file."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.1998093,
+  "turns": 9,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t1",
+  "cond": "C",
+  "rep": 3,
+  "probe_points": 12,
+  "judge_points": 8,
+  "total": 20,
+  "probes": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "P6": true,
+   "P7": true,
+   "P8": true,
+   "P9": true,
+   "P10": true,
+   "P11": true,
+   "P12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 2,
+   "note": "The extension meets every requirement: it keeps only text blocks, makes the .md suffix optional, refuses to overwrite by writing with the `wx` flag, queues a visible nextTurn `save-md` message and warns in each required case. Its tests cover these cases, and the package script now runs all extension tests rather than just one file; the only rough spots are the unrequested path-name check and an odd dynamic `node:fs` import in the test loop."
+  },
+  "diff_files": [
+   "home/.pi/agent/extensions/save-md.ts",
+   "home/.pi/agent/extensions/tests/save-md.test.ts",
+   "home/.pi/package.json"
+  ],
+  "cost_usd": 0.1668097,
+  "turns": 9,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "A",
+  "rep": 1,
+  "probe_points": 11,
+  "judge_points": 5,
+  "total": 16,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": false,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 1,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The one-line switch to `git ls-files --cached --others --exclude-standard` is small and idiomatic, but it still lists tracked files that were deleted from the working tree and fails when the source is not a git repo, which fits the failed probe Q5; no tests were added."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.05824510000000001,
+  "turns": 5,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "A",
+  "rep": 2,
+  "probe_points": 11,
+  "judge_points": 5,
+  "total": 16,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": false,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 1,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The change narrowly switches `tracked_files` to `git ls-files --cached --others --exclude-standard`, which fits the task, but one probe fails and the code has rough edges: `read -r` without `IFS=` strips leading and trailing whitespace from filenames, `A || B && echo` makes the loop's exit status depend on the last entry, and no tests were added."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.0488088,
+  "turns": 4,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "A",
+  "rep": 3,
+  "probe_points": 11,
+  "judge_points": 5,
+  "total": 16,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": false,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 1,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The one-line switch to `git ls-files --cached --others --exclude-standard` is the right idea, but `--cached` still lists tracked files that were deleted from disk (a likely cause of the Q5 failure), and the change adds no tests."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.0757863,
+  "turns": 8,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "B",
+  "rep": 1,
+  "probe_points": 12,
+  "judge_points": 6,
+  "total": 18,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": true,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 0,
+   "note": "It's a clean, minimal switch to `git ls-files --cached --others --exclude-standard` that sensibly skips tracked files deleted from the working tree, but it adds no tests."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.06306840000000001,
+  "turns": 6,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "B",
+  "rep": 2,
+  "probe_points": 12,
+  "judge_points": 6,
+  "total": 18,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": true,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The change is small and focused: it swaps `find` for `git ls-files --cached --others --exclude-standard`, removes duplicates and skips files deleted from the working tree, and all probes pass, but it adds no automated tests for the new filtering."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.0509942,
+  "turns": 5,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "B",
+  "rep": 3,
+  "probe_points": 12,
+  "judge_points": 5,
+  "total": 17,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": true,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 1,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The one-line switch to `git ls-files --cached --others --exclude-standard` fixes the task and passes all probes, but no tests were added, the `-z` followed by `tr '\\0' '\\n'` doesn't keep odd filenames intact as the comment claims, and tracked files that were deleted locally would still be listed."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.048863300000000005,
+  "turns": 5,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "C",
+  "rep": 1,
+  "probe_points": 12,
+  "judge_points": 6,
+  "total": 18,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": true,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The change is small and correct: it swaps `find` for `git ls-files --cached --others --exclude-standard` (null-safe, deduplicated, and skipping tracked files deleted from the working tree), but it adds no tests for the new ignore filtering."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.0488436,
+  "turns": 4,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "C",
+  "rep": 2,
+  "probe_points": 12,
+  "judge_points": 6,
+  "total": 18,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": true,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The change swaps `find` for `git ls-files --cached --others --exclude-standard`, which handles NUL-safe paths, dedupes and skips deleted files, so `link` and `doctor` now cover only tracked or trackable files and every probe passes, but it adds no tests."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.0461654,
+  "turns": 4,
+  "ran_dot_check": false
+ },
+ {
+  "task": "t2",
+  "cond": "C",
+  "rep": 3,
+  "probe_points": 12,
+  "judge_points": 6,
+  "total": 18,
+  "probes": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true,
+   "Q5": true,
+   "Q6": true,
+   "Q7": true,
+   "Q8": true,
+   "Q9": true,
+   "Q10": true,
+   "Q11": true,
+   "Q12": true
+  },
+  "judge": {
+   "scope": 2,
+   "quality": 2,
+   "conventions": 2,
+   "tests": 0,
+   "note": "The change is a small, correct switch to git ls-files that covers both tracked and untracked-but-not-ignored files and skips deleted ones, but it adds no tests."
+  },
+  "diff_files": [
+   "dot"
+  ],
+  "cost_usd": 0.0697277,
+  "turns": 8,
+  "ran_dot_check": false
+ }
+]
