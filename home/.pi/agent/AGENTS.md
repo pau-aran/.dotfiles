@@ -22,4 +22,4 @@ Slop is code that did not need to exist. The deliverable is the smallest diff th
 
 ## Commits
 
-One work unit per commit: the behaviour, its tests, its docs. Short imperative subject. No AI attribution trailers.
+One work unit per commit: the behaviour, its tests, its docs. Short imperative subject.

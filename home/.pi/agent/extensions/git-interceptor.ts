@@ -10,6 +10,10 @@
  * 2. Hook bypass prevention — Blocks any command containing `--no-verify` so
  *    the agent cannot circumvent git hooks (pre-commit, commit-msg, etc.).
  *    The agent should fix hook failures or ask the human for help instead.
+ *
+ * 3. Attribution — Blocks commit commands whose message carries an AI
+ *    attribution trailer (Co-Authored-By an AI, "Generated with ...").
+ *    A message read from a file (-F) is not inspected.
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -25,6 +29,13 @@ const BLOCK_REASON =
 	"Do not attempt to bypass them. Instead: fix the underlying issue that " +
 	"is causing the hook to fail, or ask the user for help.";
 
+const ATTRIBUTION_RE =
+	/Co-Authored-By:[^\n]*\b(?:Claude|Anthropic|GPT|OpenAI|Codex|Copilot|Gemini|pi)\b|Generated (?:with|by) \[?(?:Claude|Codex|pi)\b/i;
+
+const ATTRIBUTION_REASON =
+	"BLOCKED: commit messages carry no AI attribution trailers. " +
+	"Run the commit again without the Co-Authored-By or Generated-with lines.";
+
 export default function (pi: ExtensionAPI) {
 	pi.on("tool_call", (event) => {
 		if (!isToolCallEventType("bash", event)) return;
@@ -32,6 +43,9 @@ export default function (pi: ExtensionAPI) {
 
 		if (NO_VERIFY_RE.test(event.input.command)) {
 			return { block: true, reason: BLOCK_REASON };
+		}
+		if (/\bcommit\b/.test(event.input.command) && ATTRIBUTION_RE.test(event.input.command)) {
+			return { block: true, reason: ATTRIBUTION_REASON };
 		}
 
 		event.input.command = GIT_ENV_PREFIX + event.input.command;

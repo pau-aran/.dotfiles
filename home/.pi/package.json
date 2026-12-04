@@ -6,8 +6,8 @@
     "agent/extensions/*"
   ],
   "scripts": {
-    "check": "npm run typecheck --workspaces --if-present && npm test --workspaces --if-present && npm run test:continue-after-compaction",
-    "test:continue-after-compaction": "node --import tsx --test agent/extensions/tests/continue-after-compaction.test.ts"
+    "check": "npm run typecheck --workspaces --if-present && npm test --workspaces --if-present && npm run test:standalone",
+    "test:standalone": "node --import tsx --test agent/extensions/tests/*.test.ts"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "^1.5.2",
