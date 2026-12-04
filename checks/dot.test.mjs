@@ -73,5 +73,5 @@ test("every file tracked under home/ in this repo links into $HOME", () => {
   assert.equal(run("bash", [join(repoRoot, "dot"), "link"], { env }).status, 0);
   const doctor = run("bash", [join(repoRoot, "dot"), "doctor"], { env });
   assert.doesNotMatch(doctor.stdout, /not linked/);
-  assert.ok(readFileSync(join(home, ".pi/agent/AGENTS.md"), "utf8").length > 0);
+  assert.ok(readFileSync(join(home, ".pi/package.json"), "utf8").length > 0);
 });
