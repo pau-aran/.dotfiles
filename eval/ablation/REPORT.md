@@ -64,7 +64,7 @@ temporary `HOME`. `./dot check` was run in only 2 of 18 runs, though every run's
 
 Rule-level findings in G turned into code, not new prose:
 
-- "No AI attribution trailers" was in A's system prompt and ignored in 3 of 3 runs that committed (the harness's own commit
+- "No AI attribution trailers" was in A's system prompt and still broken in 4 of 6 A runs (T2: 3 of 3, T1: 1 of 3; the harness's own commit
   instructions win). It is now a block in pi's `git-interceptor.ts` (with tests), and the sentence is deleted.
 - The non-ASCII failure is already guarded by `checks/dot.test.mjs` in the real repo (the T2 bases deliberately lacked it).
 
