@@ -12,13 +12,14 @@ usage() {
 
 # Each tracked file maps to the same relative path under $HOME.
 # git skips ignored files (node_modules, machine-local settings).
+# NUL-separated: git quotes non-ASCII paths otherwise.
 tracked_files() {
-  (cd "$SOURCE" && git ls-files --cached --others --exclude-standard | sort)
+  (cd "$SOURCE" && git ls-files -z --cached --others --exclude-standard | sort -z)
 }
 
 link() {
   local rel target
-  while read -r rel; do
+  while IFS= read -r -d '' rel; do
     target="$HOME/$rel"
     [ "$(readlink "$target" 2>/dev/null)" = "$SOURCE/$rel" ] && continue
     if [ -e "$target" ] || [ -L "$target" ]; then
@@ -34,7 +35,7 @@ link() {
 
 doctor() {
   local rel bad=0
-  while read -r rel; do
+  while IFS= read -r -d '' rel; do
     if [ "$(readlink "$HOME/$rel" 2>/dev/null)" != "$SOURCE/$rel" ]; then
       echo "not linked: ~/$rel"
       bad=1
