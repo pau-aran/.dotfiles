@@ -19,8 +19,3 @@ The skills repository's MIT license is included verbatim in `bro/`, `coding-stan
 
 No plannotator skill or plugin is imported.
 
-## Trimmed personal skills
-
-The agreed removals are `correct`, the fourteen `principle-*` skills, `create-verification-skill`, `maintain-verification-skill`, `grill-with-docs` and `walkthrough`. `grilling` consults `domain-modeling` when documentation is requested or already present, and writes settled decisions only when the user requests documentation. `explainer` remains the HTML explanation skill.
-
-These changes are applied to the harness's existing skills, rather than replacing the entire directory with an older personal snapshot. Harness-specific improvements to review isolation, local ticket handling, independent arena judging and external-constraint safeguards remain intact. References to removed principle skills are replaced by their already-inline instructions.
