@@ -1,0 +1,50 @@
+{
+  "home/.pi/agent/extensions/herdr-codemode/herdr-tool-runtime.ts#anonymous>Effect.gen": {
+    "complexity": 11,
+    "depth": 2
+  },
+  "home/.pi/agent/extensions/herdr-codemode/herdr-tool-schemas.ts#addProperties": {
+    "complexity": 16,
+    "depth": 4
+  },
+  "home/.pi/agent/extensions/herdr-codemode/herdr-tool-schemas.ts#encodeHerdrToolResult": {
+    "complexity": 16,
+    "depth": 3
+  },
+  "home/.pi/agent/extensions/herdr-codemode/test/herdr-fixture-server.ts#synthesize": {
+    "complexity": 25,
+    "depth": 2
+  },
+  "home/.pi/agent/extensions/pi-cloak/index.ts#applyReplacementTemplate": {
+    "complexity": 11,
+    "depth": 3
+  },
+  "home/.pi/agent/extensions/pi-skill-toggle/src/command.ts#runToggleSkillsCommand": {
+    "complexity": 11,
+    "depth": 1
+  },
+  "home/.pi/agent/extensions/pi-skill-toggle/src/discovery/skill-locator.ts#scanSkillDir": {
+    "complexity": 11,
+    "depth": 2
+  },
+  "home/.pi/agent/extensions/pi-skill-toggle/src/ui/overlay.ts#handleInput": {
+    "complexity": 12,
+    "depth": 2
+  },
+  "home/.pi/agent/extensions/pi-worktrees/src/git-worktree-output.ts#parseGitWorktreePorcelain": {
+    "complexity": 18,
+    "depth": 4
+  },
+  "home/.pi/agent/extensions/pi-worktrees/src/worktree-command.ts#runRemoveWorktreeDialog": {
+    "complexity": 13,
+    "depth": 1
+  },
+  "home/.pi/agent/extensions/pi-worktrees/src/worktree-service.ts#removeWorktree": {
+    "complexity": 12,
+    "depth": 1
+  },
+  "home/.pi/agent/extensions/save-md/index.ts#handler": {
+    "complexity": 14,
+    "depth": 2
+  }
+}
