@@ -29,4 +29,4 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 When the user asks for docs, or the repo already has a `CONTEXT.md` or ADRs, also load the `domain-modeling` skill for context. Record settled terms and decisions as you go only when the user asks for documentation; otherwise propose changes and wait for confirmation before writing files.
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
