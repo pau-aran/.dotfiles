@@ -1,6 +1,7 @@
 ---
 name: herdr
-description: "Control Herdr workspaces, tabs, panes, and agents. Use only when the user explicitly mentions Herdr or hc, or asks to use them to run, read, message, or wait on a terminal or another agent, or to change layouts, keys, or mods. A task that could merely benefit from delegation or parallel work is not a trigger."
+description: Control Herdr workspaces, tabs, panes and agents.
+disable-model-invocation: true
 ---
 
 # Herdr
