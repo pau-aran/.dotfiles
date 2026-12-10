@@ -3,7 +3,7 @@ description: Fan this work out to parallel agents in Rex tabs
 ---
 Split this work into independent work units and list them before spawning anything.
 
-Agents run as pi in Rex tabs (`pi --model <provider/id>:<thinking>`), each in its own branch and worktree. For each agent, choose the model that best fits its task from this list. Use the providers in order: personal first, copilot when a personal model is rate-limited or failing, then anthropic, then litellm. If the request below names providers (by number or name, e.g. "providers 1 and 2"), use only those, in that order, and pass the restriction on to the orchestrator.
+Agents run as pi in Rex tabs (`pi --model <provider/id>:<thinking>`), each in its own branch and worktree. For each agent, choose the model that best fits its task from this list. Use the providers in order, if the request names providers by number or name, use only those, in that order, and pass the restriction on to the orchestrator.
 
 ```yaml
 providers:
@@ -41,5 +41,3 @@ The orchestrator:
 3. Workers commit and push each work unit as they finish it.
 4. Spawns a reviewer per branch, with a different model from that branch's worker, sends fixes back, merges, runs the checks.
 5. Reports once: what merged, what failed, open questions.
-
-$@
