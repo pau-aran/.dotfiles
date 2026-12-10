@@ -146,7 +146,7 @@ delivery = "herdr"
 
 [theme]
 # Catppuccin Macchiato — dmmulroy's Herdr theme, matches pi's catppuccin-macchiato.
-name = "catppuccin"
+name = "rose-pine"
 auto_switch = false
 
 [theme.custom]
