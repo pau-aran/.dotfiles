@@ -1,24 +1,24 @@
 ---
 description: Fan this work out to parallel agents in Rex tabs
 ---
-Split this work into independent work units and list them before spawning anything.
+Split this work into independent work units.
 
 Agents run as pi in Rex tabs (`pi --model <provider/id>:<thinking>`), each in its own branch and worktree. For each agent, choose the model that best fits its task from this list. Use the providers in order, if the request names providers by number or name, use only those, in that order, and pass the restriction on to the orchestrator.
 
 ```yaml
 providers:
   1-personal:
+    - pi-claude-cli/claude-fable-5-2:medium
     - pi-claude-cli/claude-opus-5-5:medium
+    - openai-codex/gpt-6.3-astra:medium
     - openai-codex/gpt-6.2-sol:medium
     - antigravity-acp/gemini-4-neon:medium
-    - antigravity-acp/gemini-4-hydrogen:high
-    - pi-claude-cli/claude-sonnet-5-5:high
   2-copilot:
     - github-copilot/claude-opus-5.5:medium
-    - github-copilot/claude-sonnet-5.5:medium
-    - github-copilot/gpt-6.2-sol:medium
-    - github-copilot/gpt-6.2-astra:medium
     - github-copilot/gemini-4-neon:medium
+    - github-copilot/gpt-6.2-sol:medium
+    - github-copilot/claude-sonnet-5.5:medium
+    - github-copilot/gpt-6.2-astra:medium
     - github-copilot/gemini-4-hydrogen:high
     - github-copilot/kimi-k3:high
     - github-copilot/grok-4.7:high
