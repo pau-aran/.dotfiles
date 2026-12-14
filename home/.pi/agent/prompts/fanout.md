@@ -3,7 +3,7 @@ description: Fan this work out to parallel agents in Rex tabs
 ---
 Split this work into independent work units.
 
-Agents run as pi in Rex tabs (`pi --model <provider/id>:<thinking>`), each in its own branch and worktree. For each agent, choose the model that best fits its task from this list. Use the providers in order, if the request names providers by number or name, use only those, in that order, and pass the restriction on to the orchestrator.
+Agents run as pi in Rex tabs (`pi --model <provider/id>:<thinking>`), each in its own branch and worktree. For each agent, choose the model that best fits its task from this list. Use the providers, if the request names providers by number or name, use only those.
 
 ```yaml
 providers:
@@ -36,8 +36,7 @@ providers:
 - More: spawn one orchestrator. Give it the unit list and the goal, then wait for its final report. Don't read worker output yourself.
 
 The orchestrator:
-1. Writes a short contract (interfaces, files each unit owns, checks to run) and one brief per unit.
-2. Spawns one worker per unit, all in parallel. Never batch units to need fewer tabs.
+1. Writes a short contract and one brief per unit.
+2. Spawns one worker per unit, all in parallel.
 3. Workers commit and push each work unit as they finish it.
-4. Spawns a reviewer per branch, with a different model from that branch's worker, sends fixes back, merges, runs the checks.
-5. Reports once: what merged, what failed, open questions.
+4. Reports once: what merged, what failed, open questions.
