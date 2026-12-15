@@ -3,18 +3,6 @@
     "complexity": 11,
     "depth": 3
   },
-  "home/.pi/agent/extensions/pi-skill-toggle/src/command.ts#runToggleSkillsCommand": {
-    "complexity": 11,
-    "depth": 1
-  },
-  "home/.pi/agent/extensions/pi-skill-toggle/src/discovery/skill-locator.ts#scanSkillDir": {
-    "complexity": 11,
-    "depth": 2
-  },
-  "home/.pi/agent/extensions/pi-skill-toggle/src/ui/overlay.ts#handleInput": {
-    "complexity": 12,
-    "depth": 2
-  },
   "home/.pi/agent/extensions/pi-worktrees/src/git-worktree-output.ts#parseGitWorktreePorcelain": {
     "complexity": 18,
     "depth": 4
