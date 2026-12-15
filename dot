@@ -41,7 +41,7 @@ doctor() {
       bad=1
     fi
   done < <(tracked_files)
-  for tool in git pi herdr oh-my-posh; do
+  for tool in git pi oh-my-posh; do
     command -v "$tool" >/dev/null || { echo "missing tool: $tool"; bad=1; }
   done
   [ "$bad" = 0 ] && echo "ok"
