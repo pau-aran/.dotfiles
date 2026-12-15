@@ -16,7 +16,6 @@ const machineLocal = [
   "home/.pi/agent/cache/x",
   "home/.pi/node_modules/x/index.js",
   "home/.bashrc.local",
-  "home/.config/herdr/state.json",
   "backups/20260101-000000/.bashrc",
 ];
 
