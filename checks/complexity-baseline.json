@@ -1,8 +1,4 @@
 {
-  "home/.pi/agent/extensions/pi-cloak/index.ts#applyReplacementTemplate": {
-    "complexity": 11,
-    "depth": 3
-  },
   "home/.pi/agent/extensions/pi-worktrees/src/git-worktree-output.ts#parseGitWorktreePorcelain": {
     "complexity": 18,
     "depth": 4

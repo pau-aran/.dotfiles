@@ -5,7 +5,7 @@ Personal config for pi, agent skills, Herdr and the shell prompt.
 ## Layout
 
 - `home/` mirrors `$HOME`. `dot link` symlinks every file in it to the same path under `~`.
-- `home/.pi/agent/`: pi working rules (`AGENTS.md`), `cloak.json`, `keybindings.json`, extensions.
+- `home/.pi/agent/`: pi working rules (`AGENTS.md`), `keybindings.json`, extensions.
 - `home/.agents/skills/`: general agent skills. pi and other agents read `~/.agents/skills`.
 - `home/.config/`: Herdr config and themes, oh-my-posh themes.
 - `packages/pi-packages.txt`: pi packages to install with `pi install <source>`.

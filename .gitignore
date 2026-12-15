@@ -8,7 +8,6 @@ backups/
 # settings.json, models.json, auth, sessions and caches stay on each machine.
 home/.pi/agent/*
 !home/.pi/agent/AGENTS.md
-!home/.pi/agent/cloak.json
 !home/.pi/agent/keybindings.json
 !home/.pi/agent/themes/
 !home/.pi/agent/extensions/
