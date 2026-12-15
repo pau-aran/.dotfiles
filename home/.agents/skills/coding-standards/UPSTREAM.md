@@ -14,7 +14,6 @@ Last compared on 2026-12-10 against:
 
 | Skill | Source and comparison | Local choice |
 | --- | --- | --- |
-| `herdr` | Dotfiles: `home/.agents/skills/herdr/SKILL.md`, removed upstream in favour of Rex. | Keep for explicit Herdr use only (`disable-model-invocation`); Rex is the default terminal. Installed CLI manuals remain authoritative. |
 | `rex` | Dotfiles: `home/.agents/skills/rex/SKILL.md`. | Keep model-invocable and pass `--feature-session-naming=false`. |
 | `show-me` | Dotfiles: `home/.agents/skills/show-me/SKILL.md`. | Keep every visual inline; never write HTML files or open a browser. |
 | `worktrees` | Dotfiles: `home/.agents/skills/worktrees/`. | Import unchanged. |
