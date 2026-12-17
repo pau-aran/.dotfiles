@@ -1,12 +1,13 @@
 # .dotfiles
 
-Personal config for pi, agent skills and the shell prompt.
+Personal config for pi, Antigravity, agent skills and the shell prompt.
 
 ## Layout
 
 - `home/` mirrors `$HOME`. `dot link` symlinks every file in it to the same path under `~`.
 - `home/.pi/agent/`: pi working rules (`AGENTS.md`), `keybindings.json`, extensions.
 - `home/.agents/skills/`: general agent skills. pi and other agents read `~/.agents/skills`.
+- `home/.gemini/`: Antigravity global rules and discovery of the shared skills.
 - `home/.config/`: oh-my-posh themes.
 - `packages/pi-packages.txt`: pi packages to install with `pi install <source>`.
 
