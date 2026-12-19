@@ -1,4 +1,5 @@
 git:github.com/dmmulroy/pi-claude-cli
+git:github.com/pau-aran/pi-tool-output-shaping
 npm:@plannotator/pi-extension
 npm:pi-web-access
 npm:@geminixiang/pi-mermaid
